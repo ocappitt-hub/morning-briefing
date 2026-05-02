@@ -33,6 +33,84 @@ KIDS_ACTIVITIES = [
     "Story time at the local library followed by a park run",
 ]
 
+# ── Mob Recipes (curated list — rotates daily) ────────────────────────────────
+MOB_RECIPES = [
+    {"title": "Marry Me Chicken", "slug": "marry-me-chicken"},
+    {"title": "Crispy Chilli Beef", "slug": "crispy-chilli-beef"},
+    {"title": "One Pan Creamy Tuscan Chicken", "slug": "one-pan-creamy-tuscan-chicken"},
+    {"title": "Butter Chicken", "slug": "butter-chicken"},
+    {"title": "Smash Burgers", "slug": "smash-burgers"},
+    {"title": "Chicken Tikka Masala", "slug": "chicken-tikka-masala"},
+    {"title": "Creamy Mushroom Pasta", "slug": "creamy-mushroom-pasta"},
+    {"title": "Bang Bang Chicken", "slug": "bang-bang-chicken"},
+    {"title": "Korean Fried Chicken", "slug": "korean-fried-chicken"},
+    {"title": "Prawn Linguine", "slug": "prawn-linguine"},
+    {"title": "Shakshuka", "slug": "shakshuka"},
+    {"title": "Beef Rendang", "slug": "beef-rendang"},
+    {"title": "Chicken Caesar Salad", "slug": "chicken-caesar-salad"},
+    {"title": "Miso Salmon", "slug": "miso-salmon"},
+    {"title": "Pad Thai", "slug": "pad-thai"},
+    {"title": "Lamb Kofta", "slug": "lamb-kofta"},
+    {"title": "Carbonara", "slug": "carbonara"},
+    {"title": "Fish Tacos", "slug": "fish-tacos"},
+    {"title": "Black Bean Tacos", "slug": "black-bean-tacos"},
+    {"title": "Thai Green Curry", "slug": "thai-green-curry"},
+    {"title": "Chicken Fajitas", "slug": "chicken-fajitas"},
+    {"title": "Beef Bolognese", "slug": "beef-bolognese"},
+    {"title": "Halloumi Burgers", "slug": "halloumi-burgers"},
+    {"title": "Pulled Pork", "slug": "pulled-pork"},
+    {"title": "Pea and Mint Risotto", "slug": "pea-and-mint-risotto"},
+    {"title": "Sticky Soy Salmon", "slug": "sticky-soy-salmon"},
+    {"title": "Chicken Pho", "slug": "chicken-pho"},
+    {"title": "Lamb Chops with Salsa Verde", "slug": "lamb-chops-with-salsa-verde"},
+    {"title": "Sweet Potato Curry", "slug": "sweet-potato-curry"},
+    {"title": "Baked Feta Pasta", "slug": "baked-feta-pasta"},
+    {"title": "Chicken Katsu Curry", "slug": "chicken-katsu-curry"},
+    {"title": "Honey Garlic Chicken", "slug": "honey-garlic-chicken"},
+    {"title": "Prawn Tacos", "slug": "prawn-tacos"},
+    {"title": "Beef Stir Fry", "slug": "beef-stir-fry"},
+    {"title": "Chickpea Curry", "slug": "chickpea-curry"},
+    {"title": "Salmon Fish Cakes", "slug": "salmon-fish-cakes"},
+    {"title": "Mushroom Risotto", "slug": "mushroom-risotto"},
+    {"title": "Sticky Teriyaki Chicken", "slug": "sticky-teriyaki-chicken"},
+    {"title": "Aubergine Parmigiana", "slug": "aubergine-parmigiana"},
+    {"title": "Lamb Shepherd's Pie", "slug": "shepherds-pie"},
+    {"title": "Thai Basil Chicken", "slug": "thai-basil-chicken"},
+    {"title": "Creamy Tomato Soup", "slug": "creamy-tomato-soup"},
+    {"title": "Chicken Gyros", "slug": "chicken-gyros"},
+    {"title": "Prawn Fried Rice", "slug": "prawn-fried-rice"},
+    {"title": "Vegetable Ramen", "slug": "vegetable-ramen"},
+    {"title": "Pork Belly Ramen", "slug": "pork-belly-ramen"},
+    {"title": "Roast Chicken Traybake", "slug": "roast-chicken-traybake"},
+    {"title": "Smoky Chorizo Pasta", "slug": "smoky-chorizo-pasta"},
+    {"title": "Ginger and Sesame Noodles", "slug": "ginger-and-sesame-noodles"},
+    {"title": "Harissa Lamb Flatbreads", "slug": "harissa-lamb-flatbreads"},
+    {"title": "Roasted Red Pepper Soup", "slug": "roasted-red-pepper-soup"},
+    {"title": "Courgette and Feta Fritters", "slug": "courgette-and-feta-fritters"},
+    {"title": "Sausage and Bean Casserole", "slug": "sausage-and-bean-casserole"},
+    {"title": "Spicy Nduja Pizza", "slug": "spicy-nduja-pizza"},
+    {"title": "Beef Tacos", "slug": "beef-tacos"},
+    {"title": "Creamy Leek and Potato Soup", "slug": "creamy-leek-and-potato-soup"},
+    {"title": "Lemon Herb Salmon", "slug": "lemon-herb-salmon"},
+    {"title": "Chicken Shawarma", "slug": "chicken-shawarma"},
+    {"title": "Pea and Ricotta Pasta", "slug": "pea-and-ricotta-pasta"},
+    {"title": "Lamb Biryani", "slug": "lamb-biryani"},
+    {"title": "Smoked Salmon Pasta", "slug": "smoked-salmon-pasta"},
+    {"title": "Vegetable Tagine", "slug": "vegetable-tagine"},
+    {"title": "Chicken and Chorizo Stew", "slug": "chicken-and-chorizo-stew"},
+]
+
+def get_mob_recipe(today):
+    """Pick a Mob recipe from the curated list, rotating daily."""
+    day_number = (today - datetime.date(2026, 1, 1)).days
+    recipe = MOB_RECIPES[day_number % len(MOB_RECIPES)]
+    return {
+        "title": recipe["title"],
+        "url": f"https://www.mob.co.uk/recipes/{recipe['slug']}",
+        "image_url": None,  # No scraping needed — link goes direct to Mob
+        "description": "",
+    }
+
 # ── Google Auth ───────────────────────────────────────────────────────────────
 def get_google_services():
     token_json = os.environ["GOOGLE_TOKEN_JSON"]
@@ -126,73 +204,6 @@ def get_weather(today):
     }
     return hour_data, daily_summary
 
-# ── Mob Recipe ────────────────────────────────────────────────────────────────
-def get_mob_recipe(today):
-    """Find a Mob recipe via Google search — avoids direct scraping blocks."""
-    try:
-        import urllib.parse
-
-        day_themes = {
-            0: "quick easy weeknight",
-            1: "budget cheap",
-            2: "healthy",
-            3: "family kids",
-            4: "batch cook meal prep",
-            5: "weekend special",
-            6: "comfort food",
-        }
-        theme = day_themes[today.weekday()]
-        query = f"site:mob.co.uk/recipes {theme} dinner"
-        search_url = f"https://www.google.com/search?q={urllib.parse.quote(query)}"
-
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-GB,en;q=0.5",
-        }
-
-        r = requests.get(search_url, headers=headers, timeout=10)
-        r.raise_for_status()
-        html = r.text
-
-        links = re.findall(r'https://www\.mob\.co\.uk/recipes/([a-z0-9][a-z0-9\-]+)', html)
-        links = [l for l in links if "/" not in l]
-        links = list(dict.fromkeys(links))
-
-        if not links:
-            return None
-
-        random.seed(int(today.strftime("%Y%m%d")))
-        slug = random.choice(links[:10])
-        recipe_url = f"https://www.mob.co.uk/recipes/{slug}"
-        title = slug.replace("-", " ").title()
-
-        try:
-            rp = requests.get(recipe_url, headers=headers, timeout=8)
-            if rp.status_code == 200:
-                rhtml = rp.text
-                tm = re.search(r'<h1[^>]*>([^<]+)</h1>', rhtml)
-                if tm:
-                    title = tm.group(1).strip()
-                img_match = re.search(r'property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', rhtml)
-                if not img_match:
-                    img_match = re.search(r'content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', rhtml)
-                image_url = img_match.group(1) if img_match else None
-                desc_match = re.search(r'property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']', rhtml)
-                if not desc_match:
-                    desc_match = re.search(r'content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']', rhtml)
-                description = desc_match.group(1)[:160] + "…" if desc_match else ""
-            else:
-                image_url, description = None, ""
-        except Exception:
-            image_url, description = None, ""
-
-        return {"title": title, "url": recipe_url, "image_url": image_url, "description": description}
-
-    except Exception as e:
-        print(f"⚠ Mob recipe fetch failed: {e}")
-        return None
-
 # ── AI Briefing ───────────────────────────────────────────────────────────────
 def generate_briefing(today, events, birthdays, hour_data, daily_summary, kids_home, mob_recipe):
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
@@ -207,7 +218,6 @@ def generate_briefing(today, events, birthdays, hour_data, daily_summary, kids_h
     else:
         bday_text = "No birthdays this week."
     kids_note = f"The kids are home today (no nursery on {day_name}). Include 3 activity suggestions appropriate to the weather." if kids_home else ""
-    mob_note  = f"Today's Mob recipe is: {mob_recipe['title']}. Mention it warmly in 1 sentence." if mob_recipe else ""
 
     prompt = f"""Write a warm morning briefing email for {YOUR_NAME}.
 
@@ -221,32 +231,33 @@ Birthdays this week:
 {bday_text}
 
 {kids_note}
-{mob_note}
+
+Today's Mob recipe suggestion: {mob_recipe['title']}. Mention it warmly in 1 sentence — say something like "Tonight's dinner sorted:" and name it. Don't include the URL in the text, it will be shown as a button.
 
 Structure:
 SUBJECT: [warm subject line with day + date]
 
 Good morning, {YOUR_NAME}!
 
-[1-2 sentence warm opener referencing the weather]
+[1-2 sentence warm opener referencing the weather and day]
 
 TODAY'S SCHEDULE
-[Events, or note of a clear day]
+[Events, or a warm note about a clear day]
 
-{"KIDS HOME TODAY" + chr(10) + "[3 activity ideas suited to the weather]" if kids_home else ""}
+{"KIDS HOME TODAY" + chr(10) + "[3 specific activity ideas suited to the weather]" if kids_home else ""}
 
-{"BIRTHDAY ALERT" + chr(10) + "[Warm note, urgent if < 3 days]" if birthdays else ""}
+{"BIRTHDAY ALERT" + chr(10) + "[Warm urgent note if < 3 days, gentle heads-up if further away]" if birthdays else ""}
 
 RECIPE OF THE DAY
-[1 warm sentence about the Mob recipe — e.g. 'Tonight's suggestion from Mob looks like a winner.']
+[1 warm sentence mentioning the recipe name]
 
 DAILY INTENTION
-[2-3 grounded, genuine sentences. Not a motivational cliché.]
+[2-3 grounded, genuine sentences. Not a motivational cliché — something real.]
 
 Have a great {day_name},
 Your Morning Briefing
 
-Plain text only. No asterisks. No markdown. Under 300 words."""
+Plain text only. No asterisks. No markdown symbols. Under 300 words."""
 
     msg = client.messages.create(
         model="claude-opus-4-5", max_tokens=800,
@@ -274,7 +285,7 @@ def build_html_email(briefing_text, hour_data, daily_summary, today, mob_recipe)
         else:
             body_html += f'<p style="margin:0 0 5px;font-family:Georgia,serif;font-size:15px;line-height:1.8;color:#222;">{l}</p>'
 
-    # Weather chart
+    # Weather chart rows
     th = "".join(f'<td style="font-family:sans-serif;font-size:11px;color:#aaa;text-align:center;padding-bottom:6px;width:16%">{h["label"]}</td>' for h in hour_data)
     ti = "".join(f'<td style="text-align:center;font-size:18px;padding:4px 0;">{wmo_icon(h["code"])}</td>' for h in hour_data)
     max_t = max((h["temp"] for h in hour_data), default=0)
@@ -284,20 +295,14 @@ def build_html_email(briefing_text, hour_data, daily_summary, today, mob_recipe)
     tw = daily_summary["today"]
     tm = daily_summary["tomorrow"]
 
-    # Mob recipe card
+    # Mob recipe card — clean card with button link, no image scraping needed
     mob_card = ""
     if mob_recipe:
-        img_html = f'<img src="{mob_recipe["image_url"]}" width="100%" style="display:block;border-radius:6px 6px 0 0;max-height:220px;object-fit:cover;" alt="{mob_recipe["title"]}">' if mob_recipe.get("image_url") else ""
-        desc_html = f'<p style="margin:6px 0 0;font-family:Georgia,serif;font-size:13px;color:#666;line-height:1.6;">{mob_recipe["description"]}</p>' if mob_recipe.get("description") else ""
         mob_card = f"""
-  <div style="background:#fff;border-bottom:1px solid #ece9e2;padding:0;">
-    {img_html}
-    <div style="padding:20px 32px 24px;">
-      <p style="margin:0 0 8px;font-family:sans-serif;font-size:10px;color:#999;letter-spacing:0.06em;text-transform:uppercase;">Recipe of the day · Mob</p>
-      <p style="margin:0;font-family:Georgia,serif;font-size:17px;font-weight:normal;color:#1a1a1a;">{mob_recipe["title"]}</p>
-      {desc_html}
-      <a href="{mob_recipe["url"]}" style="display:inline-block;margin-top:14px;padding:9px 18px;background:#1a1a1a;color:#fff;font-family:sans-serif;font-size:12px;text-decoration:none;border-radius:4px;">View recipe →</a>
-    </div>
+  <div style="background:#f5f0e8;border-bottom:1px solid #ece9e2;padding:24px 32px;">
+    <p style="margin:0 0 4px;font-family:sans-serif;font-size:10px;color:#999;letter-spacing:0.06em;text-transform:uppercase;">Recipe of the day · Mob</p>
+    <p style="margin:0 0 14px;font-family:Georgia,serif;font-size:20px;color:#1a1a1a;">{mob_recipe['title']}</p>
+    <a href="{mob_recipe['url']}" style="display:inline-block;padding:10px 20px;background:#1a1a1a;color:#fff;font-family:sans-serif;font-size:13px;font-weight:500;text-decoration:none;border-radius:4px;">View recipe on Mob →</a>
   </div>"""
 
     html = f"""<!DOCTYPE html>
@@ -352,15 +357,12 @@ def main():
     print(f"Running briefing for {today} (kids home: {kids_home})")
 
     calendar, gmail = get_google_services()
-    events    = get_todays_events(calendar, today)
-    birthdays = get_week_birthdays(calendar, today)
+    events         = get_todays_events(calendar, today)
+    birthdays      = get_week_birthdays(calendar, today)
     hour_data, daily_summary = get_weather(today)
-    mob_recipe = get_mob_recipe(today)
+    mob_recipe     = get_mob_recipe(today)
 
-    if mob_recipe:
-        print(f"✓ Mob recipe: {mob_recipe['title']}")
-    else:
-        print("⚠ No Mob recipe fetched")
+    print(f"✓ Mob recipe: {mob_recipe['title']}")
 
     briefing_text = generate_briefing(today, events, birthdays, hour_data, daily_summary, kids_home, mob_recipe)
     subject, html = build_html_email(briefing_text, hour_data, daily_summary, today, mob_recipe)
