@@ -128,71 +128,67 @@ def get_weather(today):
 
 # ── Mob Recipe ────────────────────────────────────────────────────────────────
 def get_mob_recipe(today):
-    """Scrape a recipe from mob.co.uk, varied by day of week."""
+    """Find a Mob recipe via Google search — avoids direct scraping blocks."""
     try:
-        headers = {"User-Agent": "Mozilla/5.0 (compatible; MorningBriefingBot/1.0)"}
+        import urllib.parse
 
-        # Rotate through different category pages by day so it's not always the same
-        categories = [
-            "https://www.mob.co.uk/recipes",
-            "https://www.mob.co.uk/recipes/categories/quick",
-            "https://www.mob.co.uk/recipes/categories/budget",
-            "https://www.mob.co.uk/recipes/categories/healthy",
-            "https://www.mob.co.uk/recipes/categories/family",
-            "https://www.mob.co.uk/recipes/categories/batch-cook",
-            "https://www.mob.co.uk/recipes/categories/vegetarian",
-        ]
-        url = categories[today.weekday() % len(categories)]
+        day_themes = {
+            0: "quick easy weeknight",
+            1: "budget cheap",
+            2: "healthy",
+            3: "family kids",
+            4: "batch cook meal prep",
+            5: "weekend special",
+            6: "comfort food",
+        }
+        theme = day_themes[today.weekday()]
+        query = f"site:mob.co.uk/recipes {theme} dinner"
+        search_url = f"https://www.google.com/search?q={urllib.parse.quote(query)}"
 
-        r = requests.get(url, headers=headers, timeout=10)
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-GB,en;q=0.5",
+        }
+
+        r = requests.get(search_url, headers=headers, timeout=10)
         r.raise_for_status()
         html = r.text
 
-        # Find recipe links — Mob uses /recipes/recipe-slug pattern
-        recipe_links = re.findall(r'href="(/recipes/[a-z0-9][a-z0-9\-]+)"', html)
-        # Filter out category/collection pages
-        recipe_links = [l for l in recipe_links
-                        if "/categories/" not in l
-                        and "/collections/" not in l
-                        and l != "/recipes"]
-        recipe_links = list(dict.fromkeys(recipe_links))  # deduplicate, preserve order
+        links = re.findall(r'https://www\.mob\.co\.uk/recipes/([a-z0-9][a-z0-9\-]+)', html)
+        links = [l for l in links if "/" not in l]
+        links = list(dict.fromkeys(links))
 
-        if not recipe_links:
+        if not links:
             return None
 
-        # Pick one deterministically based on the date (same recipe all day, different each day)
-        seed = int(today.strftime("%Y%m%d"))
-        random.seed(seed)
-        chosen_path = random.choice(recipe_links[:20])
-        recipe_url  = "https://www.mob.co.uk" + chosen_path
+        random.seed(int(today.strftime("%Y%m%d")))
+        slug = random.choice(links[:10])
+        recipe_url = f"https://www.mob.co.uk/recipes/{slug}"
+        title = slug.replace("-", " ").title()
 
-        # Fetch the recipe page to get title and image
-        rp = requests.get(recipe_url, headers=headers, timeout=10)
-        rp.raise_for_status()
-        recipe_html = rp.text
+        try:
+            rp = requests.get(recipe_url, headers=headers, timeout=8)
+            if rp.status_code == 200:
+                rhtml = rp.text
+                tm = re.search(r'<h1[^>]*>([^<]+)</h1>', rhtml)
+                if tm:
+                    title = tm.group(1).strip()
+                img_match = re.search(r'property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', rhtml)
+                if not img_match:
+                    img_match = re.search(r'content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', rhtml)
+                image_url = img_match.group(1) if img_match else None
+                desc_match = re.search(r'property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']', rhtml)
+                if not desc_match:
+                    desc_match = re.search(r'content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']', rhtml)
+                description = desc_match.group(1)[:160] + "…" if desc_match else ""
+            else:
+                image_url, description = None, ""
+        except Exception:
+            image_url, description = None, ""
 
-        # Extract title
-        title_match = re.search(r'<h1[^>]*>([^<]+)</h1>', recipe_html)
-        title = title_match.group(1).strip() if title_match else chosen_path.split("/")[-1].replace("-", " ").title()
+        return {"title": title, "url": recipe_url, "image_url": image_url, "description": description}
 
-        # Extract OG image (reliable across most sites)
-        img_match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', recipe_html)
-        if not img_match:
-            img_match = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', recipe_html)
-        image_url = img_match.group(1) if img_match else None
-
-        # Extract description
-        desc_match = re.search(r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']', recipe_html)
-        if not desc_match:
-            desc_match = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']', recipe_html)
-        description = desc_match.group(1)[:160] + "…" if desc_match else ""
-
-        return {
-            "title": title,
-            "url": recipe_url,
-            "image_url": image_url,
-            "description": description,
-        }
     except Exception as e:
         print(f"⚠ Mob recipe fetch failed: {e}")
         return None
