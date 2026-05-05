@@ -33,72 +33,21 @@ KIDS_ACTIVITIES = [
     "Story time at the local library followed by a park run",
 ]
 
-# ── Mob Recipes (verified slugs from mob.co.uk) ───────────────────────────────
+# ── Mob Recipes (verified URLs provided by user) ─────────────────────────────
 MOB_RECIPES = [
-    {"title": "Curried Coconut Chicken & Rice", "slug": "curried-coconut-chicken-rice"},
-    {"title": "Sausage Gochujang Rigatoni", "slug": "sausage-gochujang-rigatoni"},
-    {"title": "The Ultimate Lasagne", "slug": "the-ultimate-lasagne"},
-    {"title": "Honey Harissa Carrots With Whipped Feta", "slug": "honey-harissa-carrots-with-whipped-feta"},
-    {"title": "Creamy Halloumi Curry", "slug": "creamy-halloumi-curry"},
-    {"title": "Halloumi Peanut Curry", "slug": "halloumi-peanut-curry"},
-    {"title": "Birria Tacos", "slug": "birria-tacos"},
-    {"title": "Crispy Chilli Tofu", "slug": "crispy-chilli-tofu"},
-    {"title": "Gnocchi With Smashed Peas", "slug": "gnocchi-with-smashed-peas"},
-    {"title": "Rasta Pasta", "slug": "rasta-pasta"},
-    {"title": "Marry Me Chicken", "slug": "marry-me-chicken"},
-    {"title": "Butter Chicken", "slug": "butter-chicken"},
-    {"title": "Chicken Tikka Masala", "slug": "chicken-tikka-masala"},
-    {"title": "Pad Thai", "slug": "pad-thai"},
-    {"title": "Carbonara", "slug": "carbonara"},
-    {"title": "Thai Green Curry", "slug": "thai-green-curry"},
-    {"title": "Chicken Fajitas", "slug": "chicken-fajitas"},
-    {"title": "Beef Bolognese", "slug": "beef-bolognese"},
-    {"title": "Baked Feta Pasta", "slug": "baked-feta-pasta"},
-    {"title": "Chicken Katsu Curry", "slug": "chicken-katsu-curry"},
-    {"title": "Shakshuka", "slug": "shakshuka"},
-    {"title": "Chickpea Curry", "slug": "chickpea-curry"},
-    {"title": "Mushroom Risotto", "slug": "mushroom-risotto"},
-    {"title": "Aubergine Parmigiana", "slug": "aubergine-parmigiana"},
-    {"title": "Thai Basil Chicken", "slug": "thai-basil-chicken"},
-    {"title": "Chicken Gyros", "slug": "chicken-gyros"},
-    {"title": "Pork Belly Ramen", "slug": "pork-belly-ramen"},
-    {"title": "Smoky Chorizo Pasta", "slug": "smoky-chorizo-pasta"},
-    {"title": "Sausage and Bean Casserole", "slug": "sausage-and-bean-casserole"},
-    {"title": "Chicken Shawarma", "slug": "chicken-shawarma"},
-    {"title": "Vegetable Tagine", "slug": "vegetable-tagine"},
-    {"title": "Chicken and Chorizo Stew", "slug": "chicken-and-chorizo-stew"},
-    {"title": "Sweet Potato Curry", "slug": "sweet-potato-curry"},
-    {"title": "Sticky Teriyaki Chicken", "slug": "sticky-teriyaki-chicken"},
-    {"title": "Miso Salmon", "slug": "miso-salmon"},
-    {"title": "Prawn Linguine", "slug": "prawn-linguine"},
-    {"title": "Lamb Kofta", "slug": "lamb-kofta"},
-    {"title": "Fish Tacos", "slug": "fish-tacos"},
-    {"title": "Pulled Pork", "slug": "pulled-pork"},
-    {"title": "Smash Burgers", "slug": "smash-burgers"},
-    {"title": "Bang Bang Chicken", "slug": "bang-bang-chicken"},
-    {"title": "Korean Fried Chicken", "slug": "korean-fried-chicken"},
-    {"title": "Beef Stir Fry", "slug": "beef-stir-fry"},
-    {"title": "Salmon Fish Cakes", "slug": "salmon-fish-cakes"},
-    {"title": "Creamy Mushroom Pasta", "slug": "creamy-mushroom-pasta"},
-    {"title": "Pea and Mint Risotto", "slug": "pea-and-mint-risotto"},
-    {"title": "Sticky Soy Salmon", "slug": "sticky-soy-salmon"},
-    {"title": "Roast Chicken Traybake", "slug": "roast-chicken-traybake"},
-    {"title": "Ginger and Sesame Noodles", "slug": "ginger-and-sesame-noodles"},
-    {"title": "Roasted Red Pepper Soup", "slug": "roasted-red-pepper-soup"},
-    {"title": "Beef Tacos", "slug": "beef-tacos"},
-    {"title": "Lemon Herb Salmon", "slug": "lemon-herb-salmon"},
-    {"title": "Pea and Ricotta Pasta", "slug": "pea-and-ricotta-pasta"},
-    {"title": "Smoked Salmon Pasta", "slug": "smoked-salmon-pasta"},
-    {"title": "Prawn Fried Rice", "slug": "prawn-fried-rice"},
-    {"title": "Honey Garlic Chicken", "slug": "honey-garlic-chicken"},
-    {"title": "Black Bean Tacos", "slug": "black-bean-tacos"},
-    {"title": "Vegetable Ramen", "slug": "vegetable-ramen"},
-    {"title": "Harissa Lamb Flatbreads", "slug": "harissa-lamb-flatbreads"},
-    {"title": "Courgette and Feta Fritters", "slug": "courgette-and-feta-fritters"},
-    {"title": "Creamy Leek and Potato Soup", "slug": "creamy-leek-and-potato-soup"},
-    {"title": "Lamb Biryani", "slug": "lamb-biryani"},
-    {"title": "Beef Rendang", "slug": "beef-rendang"},
-    {"title": "Chicken Pho", "slug": "chicken-pho"},
+    {"title": "Sausage & Fennel Pasta",                                          "slug": "sausage-fennel-pasta"},
+    {"title": "Marry Me Chicken Orzo",                                           "slug": "marry-me-chicken-orzo"},
+    {"title": "Marry Me Chicken Gnocchi",                                        "slug": "marry-me-chicken-gnocchi"},
+    {"title": "Hot Chicken Katsu Curry",                                         "slug": "hot-chicken-katsu-curry"},
+    {"title": "Braised Pork Belly",                                              "slug": "braised-pork-belly"},
+    {"title": "Juicy Pulled Chipotle Chicken",                                   "slug": "juicy-pulled-chipotle-chicken"},
+    {"title": "One Pan Sausage & Roasted Pepper Lasagne",                        "slug": "one-pan-sausage-and-roasted-pepper-lasagne"},
+    {"title": "One Pot Chicken Cacciatore",                                      "slug": "one-pot-chicken-cacciatore"},
+    {"title": "Curried Coconut Chicken & Rice",                                  "slug": "curried-coconut-chicken-rice"},
+    {"title": "Tahini Soba Noodle Soup with Miso Aubergine",                     "slug": "tahini-soba-noodle-soup-with-miso-aubergine"},
+    {"title": "Caramelised Soy Chicken in Garlic Ginger Broth with Rice",        "slug": "caramelised-soy-chicken-in-garlic-ginger-broth-with-rice"},
+    {"title": "Yellow Thai Coconut Broth with Chicken Meatballs & Thai Salad",   "slug": "yellow-thai-coconut-broth-with-chicken-meatballs-thai-salad"},
+    {"title": "Sausages & Lentils with Roasted Grapes",                          "slug": "sausages-lentils-with-roasted-grapes"},
 ]
 
 def get_mob_recipe(today):
@@ -207,6 +156,7 @@ def get_weather(today):
 
 # ── AI Briefing ───────────────────────────────────────────────────────────────
 def generate_briefing(today, events, birthdays, hour_data, daily_summary, kids_home, mob_recipe):
+    import time
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     day_name  = today.strftime("%A")
     date_nice = today.strftime("%-d %B %Y")
@@ -260,11 +210,26 @@ Your Morning Briefing
 
 Plain text only. No asterisks. No markdown symbols. Under 300 words."""
 
-    msg = client.messages.create(
-        model="claude-opus-4-5", max_tokens=800,
-        messages=[{"role": "user", "content": prompt}]
-    )
-    return msg.content[0].text.strip()
+    for attempt in range(5):
+        try:
+            msg = client.messages.create(
+                model="claude-haiku-4-5-20251001", max_tokens=800,
+                messages=[{"role": "user", "content": prompt}]
+            )
+            return msg.content[0].text.strip()
+        except anthropic.APIStatusError as e:
+            if e.status_code == 529 and attempt < 4:
+                wait = (attempt + 1) * 15
+                print(f"API overloaded, retrying in {wait}s (attempt {attempt+1}/5)...")
+                time.sleep(wait)
+            else:
+                raise
+        except anthropic.APIConnectionError:
+            if attempt < 4:
+                print(f"Connection error, retrying in 15s (attempt {attempt+1}/5)...")
+                time.sleep(15)
+            else:
+                raise
 
 # ── HTML Builder ──────────────────────────────────────────────────────────────
 def build_html_email(briefing_text, hour_data, daily_summary, today, mob_recipe):
@@ -296,14 +261,19 @@ def build_html_email(briefing_text, hour_data, daily_summary, today, mob_recipe)
     tw = daily_summary["today"]
     tm = daily_summary["tomorrow"]
 
-    # Mob recipe card — clean card with button link, no image scraping needed
+    # Mob recipe card — styled card with Mob branding, no image needed
     mob_card = ""
     if mob_recipe:
         mob_card = f"""
-  <div style="background:#f5f0e8;border-bottom:1px solid #ece9e2;padding:24px 32px;">
-    <p style="margin:0 0 4px;font-family:sans-serif;font-size:10px;color:#999;letter-spacing:0.06em;text-transform:uppercase;">Recipe of the day · Mob</p>
-    <p style="margin:0 0 14px;font-family:Georgia,serif;font-size:20px;color:#1a1a1a;">{mob_recipe['title']}</p>
-    <a href="{mob_recipe['url']}" style="display:inline-block;padding:10px 20px;background:#1a1a1a;color:#fff;font-family:sans-serif;font-size:13px;font-weight:500;text-decoration:none;border-radius:4px;">View recipe on Mob →</a>
+  <div style="background:#fff;border-bottom:1px solid #ece9e2;">
+    <div style="background:#1a1a1a;padding:14px 32px;display:flex;align-items:center;">
+      <span style="font-family:sans-serif;font-size:11px;color:#888;letter-spacing:0.1em;text-transform:uppercase;">Tonight's recipe · Mob</span>
+    </div>
+    <div style="padding:24px 32px 28px;background:linear-gradient(135deg,#fffdf8 0%,#fdf6ec 100%);">
+      <p style="margin:0 0 6px;font-family:sans-serif;font-size:11px;color:#c8541a;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;">Dinner sorted 🍴</p>
+      <p style="margin:0 0 18px;font-family:Georgia,serif;font-size:22px;line-height:1.3;color:#1a1a1a;">{mob_recipe['title']}</p>
+      <a href="{mob_recipe['url']}" style="display:inline-block;padding:11px 22px;background:#1a1a1a;color:#fff;font-family:sans-serif;font-size:13px;font-weight:600;text-decoration:none;border-radius:4px;letter-spacing:0.02em;">View full recipe on Mob →</a>
+    </div>
   </div>"""
 
     html = f"""<!DOCTYPE html>
